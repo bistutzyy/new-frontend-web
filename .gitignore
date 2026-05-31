@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 public/img/backup/
 public/videos/backup/
+
+.vercel

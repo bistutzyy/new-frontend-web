@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(1);
   const [hasClicked, setHasClicked] = useState(false);
+  const [showScrollHint, setShowScrollHint] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [loadedVideos, setLoadedVideos] = useState(0);
@@ -100,7 +101,7 @@ const Hero = () => {
         className="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75"
       >
         <div>
-          <div className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
+          <div className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg hidden md:block">
             <VideoPreview>
               <div
                 onClick={handleMiniVdClick}
@@ -125,7 +126,7 @@ const Hero = () => {
             loop
             muted
             id="next-video"
-            className="absolute-center invisible absolute z-20 size-64 object-cover object-center"
+            className="absolute-center invisible absolute z-20 size-64 object-cover object-center hidden md:block"
             onLoadedData={handleVideoLoad}
           />
           <video
@@ -154,14 +155,21 @@ const Hero = () => {
               This is only the beginning
             </p>
 
-            <a href="https://chengzi-two.vercel.app/" target="_blank" rel="noopener noreferrer">
-              <Button
-                id="lets-go"
-                title="Let's go!"
-                leftIcon={<TiLocationArrow />}
-                containerClass="bg-yellow-300 flex-center gap-1"
-              />
-            </a>
+            <div className="flex items-center gap-4">
+              <div onClick={() => setShowScrollHint(true)}>
+                <Button
+                  id="explore"
+                  title="EXPLORE"
+                  leftIcon={<TiLocationArrow />}
+                  containerClass="bg-yellow-300 flex-center gap-1 cursor-pointer"
+                />
+              </div>
+              {showScrollHint && (
+                <span className="text-sm md:text-base font-circular-web text-blue-75/85 tracking-[0.3em] animate-pulse">
+                  ↓ 下滑探索
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>

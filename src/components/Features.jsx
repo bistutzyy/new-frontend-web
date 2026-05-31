@@ -111,6 +111,10 @@ const Features = () => (
       <BentoTilt className="border-hsla relative mb-7 h-96 w-full overflow-hidden rounded-md md:h-[65vh]">
         <BentoCard
           src="videos/feature-1.mp4"
+          title={<>导<b>航</b>站</>}
+          description="个人导航页，常用链接与工具一站直达。"
+          linkUrl="https://chengzi-two.vercel.app/"
+          linkText="Let's go! 导航站"
         />
       </BentoTilt>
 
@@ -121,7 +125,7 @@ const Features = () => (
             title={<>My<b> </b>Blog</>}
             description="Tech notes, dev logs, and life reflections."
             linkUrl="https://bistutzyy.github.io/"
-            linkText="Let's go!"
+            linkText="Let's go! 博客1"
           />
         </BentoTilt>
 
@@ -131,7 +135,7 @@ const Features = () => (
             title={<>Pro<b>j</b>ects</>}
             description="A curated showcase of creative works and experiments."
             linkUrl="https://tzyy11.vercel.app/"
-            linkText="Let's go!"
+            linkText="Let's go! 博客2"
           />
         </BentoTilt>
 
@@ -141,7 +145,7 @@ const Features = () => (
             title={<>Rei<b>m</b>u</>}
             description="A Reimu-themed blog space for thoughts, stories, and inspiration."
             linkUrl="https://blog1-reimu.vercel.app/"
-            linkText="Let's go!"
+            linkText="Let's go! 博客3"
           />
         </BentoTilt>
 
